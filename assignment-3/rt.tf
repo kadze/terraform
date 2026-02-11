@@ -3,7 +3,7 @@ resource "aws_route_table" "wordpess-rt" {
 
   route {
     cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.wordpress_igw
+    gateway_id = aws_internet_gateway.wordpress_igw.id
   }
 
   tags = {
