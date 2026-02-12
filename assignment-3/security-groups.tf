@@ -1,3 +1,4 @@
+#HTTP, HTTPS, SSH security group
 resource "aws_security_group" "wordpress-sg" {
   name        = "wordpress-sg"
   description = "Allow SSH, HTTP, HTTPS inbound traffic"
@@ -37,6 +38,26 @@ resource "aws_vpc_security_group_ingress_rule" "ssh" {
   ip_protocol = "tcp"
   from_port   = var.allowed_ports.ssh
   to_port     = var.allowed_ports.ssh
-
   cidr_ipv4 = var.my_ip_cidr
+}
+
+#RDS security group
+resource "aws_security_group" "rds-sg" {
+  name        = "rds-sg"
+  description = "Allow MySQL inbound traffic from wordpress-sg"
+  vpc_id      = aws_vpc.wordpress-vpc.id
+
+  tags = {
+    Name = "rds-sg"
+  }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "rds" {
+  security_group_id = aws_security_group.rds-sg.id
+
+  description = "Allow MySQL from wordpress-sg"
+  ip_protocol = "tcp"
+  from_port   = var.allowed_ports.MySQL
+  to_port     = var.allowed_ports.MySQL
+  referenced_security_group_id = aws_security_group.wordpress-sg.id
 }
