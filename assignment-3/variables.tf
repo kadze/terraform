@@ -9,6 +9,6 @@ variable "allowed_ports" {
 }
 
 variable "my_ip_cidr" {
-  type = string
+  type    = string
   default = "172.59.189.195/32"
 }
