@@ -41,6 +41,14 @@ resource "aws_vpc_security_group_ingress_rule" "ssh" {
   cidr_ipv4 = var.my_ip_cidr
 }
 
+resource "aws_vpc_security_group_egress_rule" "anywhere" {
+  security_group_id = aws_security_group.wordpress-sg.id
+
+  description = "Allow all outbound traffic"
+  ip_protocol = "-1"
+  cidr_ipv4   = "0.0.0.0/0"
+}
+
 #RDS security group
 resource "aws_security_group" "rds-sg" {
   name        = "rds-sg"
